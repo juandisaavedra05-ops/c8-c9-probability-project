@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>C8 C9 Continuous Probability Modeling</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+</head>
+
+<body>
+
+<header class="hero">
+  <h1>Continuous Probability Modeling</h1>
+  <p>C8 Simulation + C9 Data Modeling Tool</p>
+</header>
+
+<nav class="tabs">
+  <button class="tab active" data-target="c8">C8 Simulation</button>
+  <button class="tab" data-target="c9">C9 Data Modeling</button>
+  <button class="tab" data-target="ai">AI Development Record</button>
+  <button class="tab" data-target="docs">Documentation</button>
+</nav>
+
+<main>
+
+<section id="c8" class="page active">
+
+  <div class="grid two">
+
+    <div class="card">
+      <h2>C8: Continuous Distribution Simulation</h2>
+
+      <label>Distribution</label>
+      <select id="c8Dist">
+        <option value="uniform">Uniform</option>
+        <option value="triangular">Triangular</option>
+        <option value="linear_inc">Linear Increasing</option>
+        <option value="linear_dec">Linear Decreasing</option>
+        <option value="piecewise">Piecewise Uniform</option>
+        <option value="normal">Normal</option>
+      </select>
+
+      <div id="c8Params" class="formgrid"></div>
+      <div class="hint" id="c8Warning"></div>
+    </div>
+
+    <div class="card">
+      <h2>Probability Calculator</h2>
+
+      <label>Probability type</label>
+      <select id="probType">
+        <option value="below">P(X &lt; x)</option>
+        <option value="above">P(X &gt; x)</option>
+        <option value="between">P(a &lt; X &lt; b)</option>
+      </select>
+
+      <div id="probParams" class="formgrid"></div>
+
+      <button id="calcProb">Calculate Probability</button>
+
+      <div id="probResult" class="result">
+        Change parameters or calculate to see the probability.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h2>PDF Graph with Shaded Area</h2>
+    <div id="pdfPlot" class="plot"></div>
+  </div>
+
+</section>
+
+<section id="c9" class="page">
+
+  <div class="grid two">
+
+    <div class="card">
+      <h2>C9: Upload or Enter Data</h2>
+
+      <label>Upload CSV</label>
+      <input type="file" id="csvInput" accept=".csv" />
+      <button id="loadCSV">Load CSV</button>
+
+      <label>Or enter data manually</label>
+      <textarea id="manualData" placeholder="Example: 12, 15, 16, 18, 21, 22"></textarea>
+      <button id="loadManual">Load Manual Data</button>
+
+      <div id="dataStatus" class="result">
+        No data loaded.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Fit Distribution</h2>
+
+      <label>Model</label>
+      <select id="fitDist">
+        <option value="uniform">Uniform</option>
+        <option value="triangular">Triangular</option>
+        <option value="linear">Linear</option>
+        <option value="piecewise">Piecewise Uniform</option>
+        <option value="normal">Normal</option>
+      </select>
+
+      <button id="fitBtn">Fit Selected Model</button>
+      <button id="fitAllBtn">Fit All Models</button>
+
+      <div id="fitParams" class="result">
+        No model fitted.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h2>Histogram</h2>
+    <div id="histPlot" class="plot"></div>
+  </div>
+
+  <div class="card">
+    <h2>Histogram + Fitted PDF</h2>
+    <div id="fitPlot" class="plot"></div>
+  </div>
+
+  <div class="grid two">
+
+    <div class="card">
+      <h2>Model Interpretation</h2>
+      <div id="interpretation" class="result">
+        No interpretation available.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Probabilities from Fitted Model</h2>
+
+      <div class="formgrid">
+        <label>
+          Lower bound
+          <input type="number" id="fitLower" value="0" step="any">
+        </label>
+
+        <label>
+          Upper bound
+          <input type="number" id="fitUpper" value="1" step="any">
+        </label>
+      </div>
+
+      <button id="fitProbBtn">
+        Calculate P(lower &lt; X &lt; upper)
+      </button>
+
+      <div id="fitProbResult" class="result">
+        Fit a model first.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h2>All Model Summary</h2>
+    <div id="allFits" class="tablewrap">
+      Fit all models to compare parameters.
+    </div>
+  </div>
+
+</section>
+
+<section id="ai" class="page">
+  <div class="card">
+    <h2>AI Development Record</h2>
+
+    <p>
+      This visible section is included because the project requires documentation of AI assistance.
+    </p>
+
+    <ul>
+      <li><a href="#" target="_blank">Conversation 1: project analysis and planning</a></li>
+      <li><a href="#" target="_blank">Conversation 2: code generation</a></li>
+      <li><a href="#" target="_blank">Conversation 3: debugging and verification</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="docs" class="page">
+  <div class="card">
+    <h2>Documentation</h2>
+
+    <p>
+      The C8 section simulates continuous PDFs, calculates probabilities, and shades the relevant area.
+      The C9 section loads numerical data, creates histograms, fits five probability models, overlays the fitted PDF,
+      estimates parameters, and generates an interpretation.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  Continuous Probability Modeling Tool
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
